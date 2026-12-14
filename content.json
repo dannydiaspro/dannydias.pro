@@ -1,0 +1,288 @@
+{
+  "logos": [
+    {
+      "key": "microsoft",
+      "name": "Microsoft",
+      "src": "assets/microsoft.png",
+      "icon": false
+    },
+    {
+      "key": "cisco",
+      "name": "Cisco",
+      "src": "assets/cisco.svg"
+    },
+    {
+      "key": "utd",
+      "name": "UT Dallas",
+      "src": "assets/utd.png"
+    },
+    {
+      "key": "agentic",
+      "name": "Agentic AI Summit",
+      "src": "assets/agentic-ai-summit.png"
+    },
+    {
+      "key": "alcatel",
+      "name": "Alcatel-Lucent",
+      "src": "assets/alcatel-lucent.png"
+    },
+    {
+      "key": "alcatel-mark",
+      "name": "Alcatel-Lucent",
+      "src": "assets/alcatel-lucent-mark.png",
+      "icon": true
+    }
+  ],
+  "products": [
+    {
+      "name": "Copilot",
+      "mode": "Chat",
+      "topic": "Ask & Create",
+      "color": "#0F6CBD",
+      "logo": "assets/copilot.png"
+    },
+    {
+      "name": "Copilot",
+      "mode": "Cowork",
+      "topic": "Delegate",
+      "color": "#0F6CBD",
+      "logo": "assets/copilot.png"
+    },
+    {
+      "name": "Copilot",
+      "mode": "Code",
+      "topic": "Build with code",
+      "color": "#0F6CBD",
+      "logo": "assets/copilot.png"
+    },
+    {
+      "name": "Copilot Studio",
+      "mode": "",
+      "topic": "Build & Orchestrate",
+      "color": "#0B7A70",
+      "logo": "assets/copilot-studio.png"
+    },
+    {
+      "name": "Agent 365",
+      "mode": "",
+      "topic": "Govern & Secure",
+      "color": "#6B4FBB",
+      "logo": "assets/agent-365.png"
+    },
+    {
+      "name": "Autopilot",
+      "mode": "",
+      "topic": "Automate",
+      "color": "#0F6CBD",
+      "logo": "assets/autopilot.png",
+      "glyph": true
+    },
+    {
+      "name": "Cost Management",
+      "mode": "",
+      "topic": "Manage & Control Costs",
+      "color": "#2E8540",
+      "logo": "",
+      "icon": "coins"
+    }
+  ],
+  "videos": [
+    {
+      "youtube_id": "jY9NskwGIzs",
+      "status": "live",
+      "kind": "Guest presenter",
+      "show": "Collaboration Simplified with Shervin Shaffie",
+      "product": "Copilot · Agent Builder",
+      "title": "How to Build a Copilot AI Finance Agent",
+      "description": "Invited to build a finance agent live with Copilot Agent Builder.",
+      "group": "guest",
+      "src": ""
+    },
+    {
+      "youtube_id": "m02uCPdKz2I",
+      "status": "live",
+      "kind": "Guest presenter",
+      "show": "Collaboration Simplified with Shervin Shaffie",
+      "product": "Copilot Studio",
+      "title": "How to Build a Copilot Agent Chatbot in Copilot Studio",
+      "description": "Invited to walk through an agent in Copilot Studio, from setup to deployment.",
+      "group": "guest",
+      "src": ""
+    },
+    {
+      "youtube_id": "",
+      "status": "coming_soon",
+      "kind": "Microsoft Marketing",
+      "show": "Microsoft social channels",
+      "product": "Copilot · Cowork",
+      "title": "Build a team app with Copilot Cowork",
+      "description": "",
+      "group": "marketing",
+      "src": ""
+    },
+    {
+      "youtube_id": "",
+      "status": "coming_soon",
+      "kind": "Microsoft Marketing",
+      "show": "Microsoft social channels",
+      "product": "Copilot · Cowork",
+      "title": "Out-of-office handoff with Copilot Cowork",
+      "description": "",
+      "group": "marketing",
+      "src": ""
+    },
+    {
+      "youtube_id": "",
+      "status": "coming_soon",
+      "kind": "Microsoft Marketing",
+      "show": "Microsoft social channels",
+      "product": "Copilot · Cowork",
+      "title": "Copilot Cowork in Finance",
+      "description": "",
+      "group": "marketing",
+      "src": ""
+    },
+    {
+      "youtube_id": "",
+      "status": "coming_soon",
+      "kind": "Microsoft Marketing",
+      "show": "Microsoft social channels",
+      "product": "Copilot · Cowork",
+      "title": "Copilot Cowork for Service",
+      "description": "",
+      "group": "marketing",
+      "src": ""
+    }
+  ],
+  "talks": [
+    {
+      "badge": "CW",
+      "logo": "microsoft",
+      "role": "Creator · Host",
+      "title": "Copilot TechDays & Copilot Work Engine",
+      "description": "Hands-on customer events I created at Microsoft. They run in Dallas and across the country, putting Copilot, Cowork and agents in front of the people who use them.",
+      "cities": [
+        "Dallas",
+        "Irvine",
+        "Atlanta",
+        "New York"
+      ],
+      "featured": true
+    },
+    {
+      "badge": "CL",
+      "logo": "cisco",
+      "role": "Speaker",
+      "title": "Cisco Live",
+      "description": "Speaker in the Cloud Collaboration track during my years at Cisco.",
+      "cities": [],
+      "featured": false
+    },
+    {
+      "badge": "AI",
+      "logo": "agentic",
+      "role": "Speaker",
+      "title": "Agentic AI Summit 2027 | Dallas",
+      "description": "Full-day technical summit in Dallas, with UT Dallas among its partners.",
+      "cities": [],
+      "featured": false,
+      "partner_logo": "utd",
+      "link": "https://www.agenticaisummits.org/"
+    },
+    {
+      "badge": "TC",
+      "logo": "microsoft",
+      "role": "Speaker",
+      "title": "Microsoft TechConnect",
+      "description": "Session at Microsoft's internal technical conference.",
+      "cities": [],
+      "featured": false
+    },
+    {
+      "badge": "AL",
+      "logo": "microsoft",
+      "role": "Speaker",
+      "title": "Microsoft Airlift",
+      "description": "Extending Copilot with REST APIs and connectors, plus Teams Phone and Teams Premium.",
+      "cities": [],
+      "featured": false
+    }
+  ],
+  "photos": [
+    {
+      "event": "Copilot TechDay",
+      "caption": "Dallas",
+      "src": ""
+    },
+    {
+      "event": "Copilot TechDay",
+      "caption": "Irvine",
+      "src": ""
+    },
+    {
+      "event": "Copilot TechDay",
+      "caption": "Atlanta",
+      "src": ""
+    },
+    {
+      "event": "Copilot TechDay",
+      "caption": "New York",
+      "src": ""
+    },
+    {
+      "event": "Copilot Work Engine Showcase",
+      "caption": "Dallas · Microsoft Las Colinas",
+      "src": ""
+    },
+    {
+      "event": "Copilot Work Engine Showcase",
+      "caption": "Hands-on labs",
+      "src": ""
+    }
+  ],
+  "journey": [
+    {
+      "when": "2023 – today",
+      "company": "Microsoft",
+      "logo": "microsoft",
+      "where": "Dallas, Texas",
+      "description": "Principal AI Solutions Engineer, Financial Services. Creator of Copilot TechDays and Copilot Work Engine.",
+      "current": true
+    },
+    {
+      "when": "2016 – 2023",
+      "company": "Cisco Systems",
+      "logo": "cisco",
+      "where": "Dallas, Texas",
+      "description": "TAC engineer to Solutions Architect. Cisco Live speaker, TAC Champion, creator of Cisco TechDays. Supported NAR, EMEAR, APJC and LATAM in three languages.",
+      "current": false
+    },
+    {
+      "when": "2011 – 2016",
+      "company": "Alcatel-Lucent Enterprise",
+      "logo": "alcatel-mark",
+      "where": "Madrid, Spain · Lisbon, Portugal · Chicago, IL, USA",
+      "description": "Professional Services lead for CALA. Unified communications projects across 23 countries.",
+      "current": false
+    },
+    {
+      "when": "2011 – 2012",
+      "company": "INDRA Sistemas",
+      "logo": "",
+      "where": "Madrid, Spain",
+      "description": "Built an OpenSIPS proxy for AENA, Spain's airports and air navigation operator, and trained its engineers in the Canary Islands.",
+      "current": false
+    },
+    {
+      "when": "2007 – 2010",
+      "company": "Sun Microsystems & Vetelcom",
+      "logo": "",
+      "where": "Caracas, Venezuela · São Paulo, Brazil",
+      "description": "Coached new teams in Brazil in Portuguese, then founded a VoIP company and shipped a 500-seat open-source deployment.",
+      "current": false
+    }
+  ],
+  "site": {
+    "resume": "assets/Danny-Dias-Resume.pdf"
+  }
+}

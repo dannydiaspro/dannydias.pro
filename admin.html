@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>dannydias.pro · Admin</title>
+<style>
+@font-face { font-family: 'Selawik'; src: url(assets/Selawik-Regular.ttf) format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Selawik'; src: url(assets/Selawik-Bold.ttf) format('truetype'); font-weight: 600 800; font-display: swap; }
+:root{--night:#23282E;--cobalt:#2B5CD6;--sky:#7FA2F0;--bronze:#A9794B;--bronze-lt:#C08A55;--bronze-dk:#8A6239;--ink:#1E2227;--soft:#5A5F66;--muted:#7D828A;--line:#E6DED3;--bg:#F7F6F3}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:'Selawik','Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--soft);font-size:15px;line-height:1.45}
+header{background:var(--night);color:#fff;padding:18px 0}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:#fff;text-decoration:none}
+.logo .mark{width:30px;height:30px;border-radius:9px;background:var(--cobalt);display:grid;place-items:center;font-size:12px}
+.logo .pro{background:var(--bronze-lt);color:var(--night);font-size:10.5px;letter-spacing:1.4px;padding:3px 8px;border-radius:999px}
+.logo small{font-weight:600;color:rgba(255,255,255,.65);font-size:14px}
+h1{font-size:30px;color:var(--ink);letter-spacing:-.8px;margin:28px 0 6px}
+h2{font-size:18px;color:var(--ink);margin-bottom:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700;color:var(--ink)}
+label.f small{font-weight:400;color:var(--muted)}
+input[type=text],input[type=password],input[type=url],textarea,select{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+textarea{min-height:74px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid rgba(43,92,214,.35);border-color:var(--cobalt)}
+label.c{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink);min-height:44px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,.btn{font:inherit;font-weight:700;font-size:14px;border-radius:999px;padding:10px 18px;min-height:44px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button.pri{background:var(--night);color:#fff;border-color:var(--night)}
+button.acc{background:var(--bronze-lt);color:var(--night);border-color:var(--bronze-lt)}
+button.mini{padding:6px 12px;min-height:36px;font-size:13px}
+button.danger{color:#A12B2B;border-color:#E8C8C8}
+button:disabled{opacity:.5;cursor:default}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 4px}
+.tabs button[aria-selected=true]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.item{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;background:var(--bg)}
+.item .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.item .bar b{color:var(--ink)}
+.thumb{width:84px;height:62px;border-radius:8px;border:1px solid var(--line);background:#ECE6DD center/contain no-repeat;flex:none}
+.msg{display:none;margin-top:12px;padding:10px 14px;border-radius:10px;font-size:14px}
+.msg.show{display:block}.msg.ok{background:#E7F3EA;color:#1E5E2E}.msg.err{background:#F8E6E6;color:#8A1F1F}.msg.info{background:#E8EEFB;color:#1F3F8A}
+.hint{font-size:13px;color:var(--muted);margin-top:6px}
+.sticky{position:sticky;bottom:0;background:rgba(247,246,243,.95);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:14px 0;margin-top:20px}
+[hidden]{display:none!important}
+code{background:#EFEAE2;border-radius:6px;padding:1px 6px;font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="./"><span class="mark">DD</span>danny.dias <span class="pro">PRO</span><small>Admin</small></a>
+  <a class="btn" href="./" target="_blank" rel="noopener" style="color:var(--ink)">Open site</a>
+</div></header>
+
+<main class="wrap">
+  <h1>Site admin</h1>
+  <p>Edit videos, talks, event photos, logos and your timeline. <b>Publish</b> saves <code>content.json</code> to GitHub, and the site updates in about a minute.</p>
+
+  <section class="card" id="connCard">
+    <h2>Connect to GitHub</h2>
+    <div class="grid">
+      <label class="f">Owner<input type="text" id="cOwner" value="dannydiaspro" autocomplete="off"></label>
+      <label class="f">Repository<input type="text" id="cRepo" value="dannydias.pro" autocomplete="off"></label>
+      <label class="f">Branch<input type="text" id="cBranch" value="main" autocomplete="off"></label>
+    </div>
+    <label class="f" style="margin-top:12px">Token <small>fine-grained · Contents: Read and write · this repository only</small><input type="password" id="cToken" placeholder="github_pat_…" autocomplete="off"></label>
+    <div class="row" style="margin-top:10px">
+      <label class="c"><input type="checkbox" id="cRemember"> Remember on this device</label>
+      <button class="pri" id="bConnect">Connect &amp; load</button>
+      <button id="bLock" hidden>Lock</button>
+    </div>
+    <div class="msg" id="connMsg"></div>
+  </section>
+
+  <div id="editor" hidden>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <section class="card" id="panel"></section>
+    <div class="sticky"><div class="row">
+      <button class="acc" id="bPublish">Publish to site</button>
+      <button id="bReload">Reload from GitHub</button>
+      <span class="hint" id="dirty"></span>
+    </div><div class="msg" id="pubMsg"></div></div>
+  </div>
+</main>
+
+<script>
+{
+  const API = 'https://api.github.com', KEY = 'dd-admin-v1';
+  const $ = id => document.getElementById(id);
+  let conn = null, data = null, sha = null, tab = 'videos', dirty = false;
+
+  const SCHEMA = {
+    videos: { label: 'Videos', title: 'title', blank: { group: 'marketing', youtube_id: '', src: '', status: 'coming_soon', kind: 'Microsoft Marketing', show: 'Microsoft social channels', product: 'Copilot · Cowork', title: 'New video', description: '' },
+      hint: 'Live videos show a branded cover (no YouTube thumbnail). Coming soon videos show as placeholders. Paste only the ID, e.g. jY9NskwGIzs from youtu.be/jY9NskwGIzs.',
+      fields: [['title','Title','text'],['group','Section','select',['guest','marketing']],['status','Status','select',['live','coming_soon']],['youtube_id','YouTube ID','text'],['src','Or MP4 link (https://… or assets/…mp4)','text'],['kind','Label on cover','text'],['show','Show or channel','text'],['product','Product tag','text'],['description','Description','textarea']] },
+    talks: { label: 'On stage', title: 'title', blank: { badge: '', logo: 'microsoft', role: 'Speaker', title: 'New talk', description: '', cities: [], featured: false, partner_logo: '', link: '' },
+      hint: 'Logo and partner logo use a key from the Logos tab (microsoft, cisco, utd, agentic).',
+      fields: [['title','Event','text'],['role','Role','text'],['logo','Logo key','text'],['partner_logo','Partner logo key','text'],['link','Link (https://…)','url'],['description','Description','textarea'],['cities','Cities (comma separated)','list'],['featured','Large dark card','check']] },
+    photos: { label: 'Event photos', title: 'event', blank: { event: 'Copilot TechDay', caption: '', src: '' },
+      hint: 'Upload a JPG or PNG under 5 MB. Empty photos show a "Photo coming soon" placeholder.',
+      fields: [['event','Event','text'],['caption','Caption','text'],['src','Photo','image']] },
+    logos: { label: 'Logos', title: 'name', blank: { key: '', name: '', src: '', icon: false },
+      hint: 'A logo without an image shows its name as a dashed wordmark. Use logos you are allowed to show.',
+      fields: [['name','Name','text'],['key','Key','text'],['src','Logo image','image'],['icon','Small icon next to the name (timeline)','check']] },
+    products: { label: 'Products', title: 'name', blank: { name: '', mode: '', topic: '', color: '#2B5CD6', logo: '' },
+      fields: [['name','Product','text'],['mode','Mode (e.g. Cowork)','text'],['topic','Topic','text'],['color','Tag color (#hex)','text'],['logo','Logo','image']] },
+    site: { label: 'Resume', special: true },
+    journey: { label: 'Journey', title: 'company', blank: { when: '', company: '', logo: '', where: '', description: '', current: false },
+      fields: [['company','Company','text'],['when','Years','text'],['where','Location','text'],['logo','Logo key','text'],['description','Description','textarea'],['current','Current role','check']] }
+  };
+
+  const msg = (id, k, t) => { const m = $(id); m.className = 'msg show ' + k; m.textContent = t; };
+  const b64e = s => { const b = new TextEncoder().encode(s); let x = ''; b.forEach(c => x += String.fromCharCode(c)); return btoa(x); };
+  const b64d = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, '')), c => c.charCodeAt(0)));
+  const cpath = p => `/repos/${encodeURIComponent(conn.owner)}/${encodeURIComponent(conn.repo)}/contents/${p.split('/').map(encodeURIComponent).join('/')}`;
+  async function gh(method, path, body) {
+    const r = await fetch(API + path, { method, cache: 'no-store', headers: { Authorization: 'Bearer ' + conn.token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { const e = new Error(j.message || 'GitHub error ' + r.status); e.status = r.status; throw e; }
+    return j;
+  }
+  const explain = e => e.status === 401 ? 'GitHub rejected the token. Check it is correct and not expired.'
+    : e.status === 403 ? 'The token is not allowed to do this. Give it "Contents: Read and write" on this repository.'
+    : e.status === 404 ? 'Repository or file not found, or the token cannot see it.'
+    : (e.status === 409 || e.status === 422) ? 'The file changed on GitHub since you loaded it. Click "Reload from GitHub" and try again.'
+    : e.message || 'Something went wrong talking to GitHub.';
+  const setDirty = v => { dirty = v; $('dirty').textContent = v ? 'Unsaved changes' : 'All changes published'; };
+
+  try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) { $('cOwner').value = s.owner; $('cRepo').value = s.repo; $('cBranch').value = s.branch; $('cToken').value = s.token; $('cRemember').checked = true; } } catch (e) {}
+
+  async function load() {
+    const f = await gh('GET', cpath('content.json') + '?ref=' + encodeURIComponent(conn.branch));
+    data = JSON.parse(b64d(f.content)); sha = f.sha;
+    Object.keys(SCHEMA).forEach(k => { if (k !== 'site' && !Array.isArray(data[k])) data[k] = []; }); if (!data.site) data.site = { resume: '' };
+    setDirty(false); drawTabs(); drawPanel();
+  }
+  $('bConnect').onclick = async () => {
+    conn = { owner: $('cOwner').value.trim(), repo: $('cRepo').value.trim(), branch: $('cBranch').value.trim() || 'main', token: $('cToken').value.trim() };
+    if (!conn.token) return msg('connMsg', 'err', 'Paste your token first.');
+    msg('connMsg', 'info', 'Connecting…');
+    try {
+      await load();
+      try { if ($('cRemember').checked) localStorage.setItem(KEY, JSON.stringify(conn)); else localStorage.removeItem(KEY); } catch (e) {}
+      msg('connMsg', 'ok', `Connected to ${conn.owner}/${conn.repo}.`); $('editor').hidden = false; $('bLock').hidden = false;
+    } catch (e) { msg('connMsg', 'err', explain(e)); }
+  };
+  $('bLock').onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} $('cToken').value = ''; conn = null; $('editor').hidden = true; $('bLock').hidden = true; msg('connMsg', 'info', 'Locked. The token was removed from this device.'); };
+  $('bReload').onclick = async () => { if (dirty && !confirmBox()) return; try { await load(); msg('pubMsg', 'ok', 'Reloaded from GitHub.'); } catch (e) { msg('pubMsg', 'err', explain(e)); } };
+  function confirmBox() { return $('dirty').dataset.ack === '1' || ($('dirty').dataset.ack = '1', msg('pubMsg', 'info', 'You have unsaved changes. Click Reload again to discard them.'), false); }
+
+  $('bPublish').onclick = async () => {
+    $('bPublish').disabled = true; msg('pubMsg', 'info', 'Publishing…');
+    try {
+      const r = await gh('PUT', cpath('content.json'), { message: 'Update site content from admin', content: b64e(JSON.stringify(data, null, 2) + '\n'), sha, branch: conn.branch });
+      sha = r.content.sha; setDirty(false); $('dirty').dataset.ack = '';
+      msg('pubMsg', 'ok', 'Published. The live site updates in about a minute.');
+    } catch (e) { msg('pubMsg', 'err', explain(e)); }
+    $('bPublish').disabled = false;
+  };
+
+  function drawTabs() {
+    $('tabs').innerHTML = '';
+    Object.entries(SCHEMA).forEach(([k, s]) => {
+      const b = document.createElement('button'); b.textContent = s.special ? s.label : `${s.label} (${data[k].length})`; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(k === tab));
+      b.onclick = () => { tab = k; drawTabs(); drawPanel(); }; $('tabs').append(b);
+    });
+  }
+
+  async function upload(file) {
+    if (!/^image\/(png|jpeg|webp|svg\+xml)$/.test(file.type)) throw new Error('Use a PNG, JPG, WebP or SVG image.');
+    if (file.size > 5 * 1024 * 1024) throw new Error('That image is over 5 MB. Please use a smaller one.');
+    const buf = new Uint8Array(await file.arrayBuffer()); let bin = ''; for (let i = 0; i < buf.length; i += 32768) bin += String.fromCharCode.apply(null, buf.subarray(i, i + 32768));
+    const name = file.name.toLowerCase().replace(/[^a-z0-9.]+/g, '-').replace(/^-+|-+$/g, '');
+    const path = `assets/uploads/${Date.now()}-${name}`;
+    await gh('PUT', cpath(path), { message: 'Upload ' + name, content: btoa(bin), branch: conn.branch });
+    return path;
+  }
+
+  async function uploadResume(file) {
+    if (file.type !== 'application/pdf') throw new Error('Please choose a PDF file.');
+    if (file.size > 10 * 1024 * 1024) throw new Error('That PDF is over 10 MB.');
+    const buf = new Uint8Array(await file.arrayBuffer()); let bin = ''; for (let i = 0; i < buf.length; i += 32768) bin += String.fromCharCode.apply(null, buf.subarray(i, i + 32768));
+    const path = 'assets/Danny-Dias-Resume.pdf'; let old = null;
+    try { old = (await gh('GET', cpath(path) + '?ref=' + encodeURIComponent(conn.branch))).sha; } catch (e) { if (e.status !== 404) throw e; }
+    const body = { message: 'Update resume', content: btoa(bin), branch: conn.branch }; if (old) body.sha = old;
+    await gh('PUT', cpath(path), body); return path;
+  }
+  function drawSite(P) {
+    P.innerHTML = '<h2>Resume</h2><p class="hint">Upload a PDF. It replaces the current resume, and the Resume buttons on the site link to it. Leave the path empty to hide the buttons.</p>';
+    const L = document.createElement('label'); L.className = 'f'; L.textContent = 'Resume file';
+    const row = document.createElement('div'); row.className = 'row';
+    const path = document.createElement('input'); path.type = 'text'; path.value = data.site.resume || ''; path.style.flex = '1 1 220px';
+    path.oninput = () => { data.site.resume = path.value.trim(); setDirty(true); };
+    const file = document.createElement('input'); file.type = 'file'; file.accept = 'application/pdf'; file.hidden = true;
+    const up = document.createElement('button'); up.type = 'button'; up.className = 'mini'; up.textContent = 'Upload PDF'; up.onclick = () => file.click();
+    file.onchange = async () => { const f = file.files[0]; if (!f) return; up.disabled = true; up.textContent = 'Uploading…';
+      try { data.site.resume = await uploadResume(f); path.value = data.site.resume; setDirty(true); msg('pubMsg', 'ok', 'Resume uploaded. Click Publish if you changed the path.'); }
+      catch (e) { msg('pubMsg', 'err', e.status ? explain(e) : e.message); }
+      up.disabled = false; up.textContent = 'Upload PDF'; };
+    row.append(path, up, file); L.append(row); P.append(L);
+  }
+  function drawPanel() {
+    if (SCHEMA[tab].special) return drawSite($('panel'));
+    const s = SCHEMA[tab], list = data[tab], P = $('panel');
+    P.innerHTML = `<h2>${s.label}</h2>${s.hint ? `<p class="hint">${s.hint}</p>` : ''}`;
+    list.forEach((it, i) => {
+      const box = document.createElement('div'); box.className = 'item';
+      const bar = document.createElement('div'); bar.className = 'bar';
+      const t = document.createElement('b'); t.textContent = `${i + 1}. ${it[s.title] || '(untitled)'}`; bar.append(t);
+      const ctl = document.createElement('div'); ctl.className = 'row';
+      [['↑', 'Move up', () => { if (i) { [list[i - 1], list[i]] = [list[i], list[i - 1]]; changed(); } }],
+       ['↓', 'Move down', () => { if (i < list.length - 1) { [list[i + 1], list[i]] = [list[i], list[i + 1]]; changed(); } }],
+       ['Remove', 'Remove', () => { list.splice(i, 1); changed(); }, 'danger']].forEach(([txt, lab, fn, cls]) => { const b = document.createElement('button'); b.className = 'mini ' + (cls || ''); b.textContent = txt; b.setAttribute('aria-label', lab); b.onclick = fn; ctl.append(b); });
+      bar.append(ctl); box.append(bar);
+      const g = document.createElement('div'); g.className = 'grid';
+      s.fields.forEach(([k, lab, type, opts]) => {
+        const L = document.createElement('label'); L.className = type === 'check' ? 'c' : 'f';
+        let inp;
+        if (type === 'textarea') { inp = document.createElement('textarea'); inp.value = it[k] || ''; }
+        else if (type === 'select') { inp = document.createElement('select'); opts.forEach(o => { const op = document.createElement('option'); op.value = o; op.textContent = o.replace('_', ' '); inp.append(op); }); inp.value = it[k] || opts[0]; }
+        else if (type === 'check') { inp = document.createElement('input'); inp.type = 'checkbox'; inp.checked = !!it[k]; }
+        else if (type === 'list') { inp = document.createElement('input'); inp.type = 'text'; inp.value = (it[k] || []).join(', '); }
+        else if (type === 'image') {
+          const wrapEl = document.createElement('div'); wrapEl.className = 'row';
+          const th = document.createElement('span'); th.className = 'thumb'; if (it[k]) th.style.backgroundImage = `url("${it[k].startsWith('assets/') ? it[k] : ''}")`;
+          const path = document.createElement('input'); path.type = 'text'; path.value = it[k] || ''; path.placeholder = 'assets/uploads/…'; path.style.flex = '1 1 160px';
+          path.oninput = () => { it[k] = path.value.trim(); setDirty(true); };
+          const file = document.createElement('input'); file.type = 'file'; file.accept = 'image/png,image/jpeg,image/webp,image/svg+xml'; file.hidden = true;
+          const up = document.createElement('button'); up.type = 'button'; up.className = 'mini'; up.textContent = 'Upload'; up.onclick = () => file.click();
+          const clr = document.createElement('button'); clr.type = 'button'; clr.className = 'mini'; clr.textContent = 'Clear'; clr.onclick = () => { it[k] = ''; changed(); };
+          file.onchange = async () => { const f = file.files[0]; if (!f) return; up.disabled = true; up.textContent = 'Uploading…';
+            try { it[k] = await upload(f); changed(); msg('pubMsg', 'info', 'Image uploaded. Click Publish to show it on the site.'); } catch (e) { msg('pubMsg', 'err', e.status ? explain(e) : e.message); up.disabled = false; up.textContent = 'Upload'; } };
+          wrapEl.append(th, path, up, clr, file);
+          L.append(document.createTextNode(lab), wrapEl); g.append(L); return;
+        } else { inp = document.createElement('input'); inp.type = type === 'url' ? 'url' : 'text'; inp.value = it[k] || ''; }
+        const ev = type === 'check' || type === 'select' ? 'change' : 'input';
+        inp.addEventListener(ev, () => {
+          it[k] = type === 'check' ? inp.checked : type === 'list' ? inp.value.split(',').map(x => x.trim()).filter(Boolean) : inp.value;
+          if (k === s.title) t.textContent = `${i + 1}. ${inp.value || '(untitled)'}`;
+          setDirty(true);
+        });
+        if (type === 'check') L.append(inp, document.createTextNode(lab)); else L.append(document.createTextNode(lab), inp);
+        g.append(L);
+      });
+      box.append(g); P.append(box);
+    });
+    const add = document.createElement('button'); add.className = 'pri'; add.style.marginTop = '14px'; add.textContent = '+ Add ' + s.label.toLowerCase().replace(/s$/, '');
+    add.onclick = () => { list.push(JSON.parse(JSON.stringify(s.blank))); changed(); };
+    P.append(add);
+  }
+  function changed() { setDirty(true); drawTabs(); drawPanel(); }
+  addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+}
+</script>
+</body>
+</html>
